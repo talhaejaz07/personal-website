@@ -17,6 +17,13 @@ interface MarkdownPage {
   url?: string;
 }
 
+const cardImageSizes = [
+  'auto',
+  '(max-width: 560px) calc(100vw - 2 * max(20px, 4.5vw))',
+  '(max-width: 1000px) calc((91vw - 28px) / 2)',
+  'calc((min(1240px, 91vw) - 2 * min(3.5vw, 48px)) / 3)',
+].join(', ');
+
 const postModules = Object.entries(import.meta.glob<MarkdownPage>('./*.md', { eager: true }));
 const posts = postModules
   .map(([path, post]) => ({
@@ -66,7 +73,7 @@ const posts = postModules
         </div>
         {posts.length > 0 ? (
           <div class="post-grid">
-            {posts.map((post) => <BlogCard post={post} href={post.href} />)}
+            {posts.map((post) => <BlogCard post={post} href={post.href} imageSizes={cardImageSizes} />)}
           </div>
         ) : (
           <p class="empty-state">New writing will appear here.</p>

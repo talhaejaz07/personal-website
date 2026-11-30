@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import heroPortrait from '../../public/images/talha-ejaz-hero.webp';
 import '../styles/global.css';
 import '../styles/home.css';
 const xUrl = 'https://x.com/TalhaEjaz07ee';
@@ -27,6 +29,19 @@ const blogPosts = Object.entries(import.meta.glob<MarkdownPage>('./blog/*.md', {
   }))
   .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate));
 const latestPosts = blogPosts.slice(0, 3);
+// The square portrait uses the smaller of its container width and height.
+const heroImageSizes = [
+  '(max-width: 480px) min(calc(100vw - 40px), 340px)',
+  '(max-width: 760px) 380px',
+  '(max-width: 1050px) calc((91vw - 32px) / 2.3)',
+  'min(500px, calc((min(1240px, 91vw) - min(5vw, 80px)) / 2.38))',
+].join(', ');
+const cardImageSizes = [
+  'auto',
+  '(max-width: 760px) calc(100vw - 2 * max(20px, 4.5vw))',
+  '(max-width: 1050px) calc((91vw - 48px) / 3)',
+  'calc((min(1240px, 91vw) - 72px) / 3)',
+].join(', ');
 ---
 
 <!doctype html>
@@ -94,11 +109,15 @@ const latestPosts = blogPosts.slice(0, 3);
           </div>
 
           <div class="hero__portrait">
-            <img
-              src="/images/talha-ejaz-hero.webp"
+            <Image
+              src={heroPortrait}
               alt="Portrait of Talha Ejaz"
-              width="1092"
-              height="1440"
+              width={540}
+              widths={[300, 360, 420, 540, 660, 800, 960, 1100]}
+              sizes={heroImageSizes}
+              format="webp"
+              quality={88}
+              loading="eager"
               fetchpriority="high"
               decoding="async"
             />
@@ -218,7 +237,7 @@ const latestPosts = blogPosts.slice(0, 3);
             <a class="text-link" href="/blog/">All articles <span aria-hidden="true">↗</span></a>
           </div>
           <div class="latest-blog__grid">
-            {latestPosts.map((post) => <BlogCard post={post} href={post.href} />)}
+            {latestPosts.map((post) => <BlogCard post={post} href={post.href} imageSizes={cardImageSizes} />)}
           </div>
         </div>
       </section>

@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Post {
   title: string;
   description: string;
@@ -11,9 +14,15 @@ interface Post {
 interface Props {
   post: Post;
   href: string;
+  imageSizes: string;
 }
 
-const { post, href } = Astro.props;
+const { post, href, imageSizes } = Astro.props;
+// Import local originals for resizing while keeping the existing public URLs.
+const cardImages = import.meta.glob<{ default: ImageMetadata }>('../../public/images/*.{avif,jpeg,jpg,png,webp}');
+const cardImagePath = post.cardImage.split(/[?#]/, 1)[0];
+const loadCardImage = cardImages['../../public' + cardImagePath];
+const cardImage = loadCardImage ? (await loadCardImage()).default : undefined;
 const date = new Date(`${post.pubDate}T00:00:00`).toLocaleDateString('en-PK', {
   day: 'numeric',
   month: 'short',
@@ -23,7 +32,21 @@ const date = new Date(`${post.pubDate}T00:00:00`).toLocaleDateString('en-PK', {
 
 <article class="post-card">
   <a class="post-card__image" href={href} aria-label={`Read: ${post.title}`}>
-    <img src={post.cardImage} alt={post.cardImageAlt} width="900" height="900" loading="lazy" decoding="async" />
+    {cardImage ? (
+      <Image
+        src={cardImage}
+        alt={post.cardImageAlt}
+        width={Math.min(440, cardImage.width)}
+        widths={[240, 320, 440, 560, 720, 880, 1080, 1254]}
+        sizes={imageSizes}
+        format="webp"
+        quality={86}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <img src={post.cardImage} alt={post.cardImageAlt} width="900" height="900" loading="lazy" decoding="async" />
+    )}
     <span class="post-card__category">{post.category}</span>
   </a>
   <div class="post-card__body">
