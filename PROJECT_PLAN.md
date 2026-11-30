@@ -109,7 +109,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`, `Deferred`, `Des
 
 | ID | Phase | Task | Owner | Status | Notes / completion evidence |
 |---|---|---|---|---|---|
-| BLOG-13 | Create pages and content | Publish the supplied Lucky Cement analysis with its wide cover and square card | User + Assistant | In progress | The eight-route build passed. The 17,584-byte Markdown body matches the source byte-for-byte. Verified all 14 contents links, eight tables, the clickable video link, and first-card placement on Home and Blog. Live verification pending. |
+| BLOG-13 | Create pages and content | Publish the supplied Lucky Cement analysis with its wide cover and square card | User + Assistant | Done | The eight-route build passed. The 17,584-byte Markdown body matches the source byte-for-byte. Verified all 14 contents links, eight tables, the clickable video link, and first-card placement on Home and Blog. The live article, Home, Blog, and both images returned HTTP 200 and matched the production build byte-for-byte. Published from `f9aca47` on `main`. |
 | BLOG-12 | Create pages and content | Publish the supplied Haleon Pakistan stock analysis with its wide cover and square card | User + Assistant | Done | Production build passed all seven routes. The 25,543-byte Markdown body matches the supplied file. Verified all 22 contents links, eight tables, the wide cover, and first-card placement on Home and Blog. The live article, Home, Blog, and both images returned HTTP 200 and matched the production build byte-for-byte. Published from `139e66a` on `main`. |
 | BLOG-11 | Create pages and content | Publish the supplied Ayub Khan article with its wide cover and square card | User + Assistant | Done | Production build passed all six routes. The replacement Markdown matches byte-for-byte (29,382 bytes). Verified all 10 contents links, the 2:1 article cover, and the square card at the top of Home and Blog. The article, Home, Blog, and both images returned HTTP 200 and matched the local build byte-for-byte. Published from `783c9db` on `main`. |
 | HERO-04 | Review and refine | Revert the HERO-03 homepage hero redesign at the owner's request | User + Assistant | Done | Homepage source and CSS restored exactly from pre-redesign commit `9d0358b`; all five routes build. Blog work and task history preserved. Pushed `f8577e0` to main; the live homepage returned HTTP 200 and matched the restored production build byte-for-byte. |
@@ -169,7 +169,7 @@ Use this section to track work you complete or provide. Add the newest entry at 
 
 | Date | Related task ID | Work you completed / provided | Outcome or evidence | Follow-up |
 |---|---|---|---|---|
-| 2026-12-01 | BLOG-13 | Supplied the Lucky Cement analysis as Markdown and provided wide and square artwork. | Used the Markdown verbatim and converted the 1774×887 cover and 1254×1254 card to WebP. | Live verification pending. |
+| 2026-12-01 | BLOG-13 | Supplied the Lucky Cement analysis as Markdown and provided wide and square artwork. | Used the Markdown verbatim and converted the 1774×887 cover and 1254×1254 card to WebP. | Done. Published from `f9aca47` on `main`. |
 | 2026-11-14 | BLOG-12 | Supplied the Haleon Pakistan analysis as Markdown and provided wide and square artwork. | Used the Markdown verbatim and converted both images to WebP. | Done. Published from `139e66a` on `main`. |
 | 2026-11-10 | BLOG-11 | Supplied wide and square artwork and replaced the original Ayub Khan draft before publication. | Used the replacement Markdown verbatim and the supplied artwork. | Done. Published from `783c9db` on `main`. |
 | 2026-10-30 | HERO-04 | Rejected the hero redesign and requested a revert. | Restored the preceding homepage layout exactly; all five routes build. | Done; this commit |
@@ -207,6 +207,7 @@ Record meaningful project progress here, including implementation and review wor
 
 | Date | Owner | Task ID | Update |
 |---|---|---|---|
+| 2026-12-01 | User + Assistant | BLOG-13 | Verified the live Lucky Cement article, Home, Blog, and both images. All five responses returned HTTP 200 and matched the production build byte-for-byte. |
 | 2026-12-01 | User + Assistant | BLOG-13 | Added the post with the shared layout. The eight-route production build passed. Verified the original Markdown, all 14 contents links, eight tables, the clickable video link, and the first card on Home and Blog. |
 | 2026-12-01 | User + Assistant | BLOG-13 | Started publishing the supplied Lucky Cement Markdown, wide cover, and square card. |
 | 2026-11-14 | User + Assistant | BLOG-12 | Added the Haleon Pakistan article with the shared blog layout and the supplied 1774×887 cover and 1254×1254 card. The build and content checks passed. The live article, Home, Blog, and both images returned HTTP 200 and matched the production build byte-for-byte. |
